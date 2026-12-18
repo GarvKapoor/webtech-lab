@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>exp3A</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f4f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Outer rounded frame */
+    .gallery-container {
+      display: flex;
+      gap: 18px;
+      width: 92vw;
+      max-width: 1100px;
+      height: 500px;
+      padding: 28px;
+      background-color: #ffffff;
+      border: 2px solid #222;
+      border-radius: 28px;
+    }
+
+    /* Individual Cards (4 collapsed + 1 expanded = 5 total) */
+    .card {
+      position: relative;
+      flex: 1; /* Collapsed width */
+      height: 100%;
+      border-radius: 50px; /* Max rounded corners for pill-rectangle look */
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid #222;
+      background-color: #e4e4e7;
+      transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), border-radius 0.6s ease;
+    }
+
+    /* Expanded Card State */
+    .card.active {
+      flex: 7; /* Expands wider to balance 4 collapsed cards */
+      border-radius: 28px;
+      cursor: default;
+    }
+
+    /* Local Images */
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .card:not(.active):hover img {
+      transform: scale(1.06);
+    }
+
+    /* Bottom gradient overlay for text readability */
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 40%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .card.active::after {
+      opacity: 1;
+    }
+
+    /* Label Styling */
+    .card-label {
+      position: absolute;
+      bottom: 24px;
+      left: 28px;
+      z-index: 2;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease 0.2s, transform 0.4s ease 0.2s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Show label only when expanded */
+    .card.active .card-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustment for smaller screens */
+    @media (max-width: 700px) {
+      .gallery-container {
+        flex-direction: column;
+        height: 85vh;
+        padding: 16px;
+        gap: 12px;
+      }
+      .card {
+        border-radius: 30px;
+      }
+      .card.active {
+        flex: 5;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gallery-container">
+    <div class="card">
+      <img src="misty.jpeg" alt="Image 1">
+      <span class="card-label">Misty Forest</span>
+    </div>
+
+    <div class="card">
+      <img src="img2.jpeg" alt="Image 2">
+      <span class="card-label">Ocean Cliffs</span>
+    </div>
+
+    <div class="card">
+      <img src="img3.jpg" alt="Image 3">
+      <span class="card-label">Forest Waterfall</span>
+    </div>
+
+    <div class="card">
+      <img src="img4.jpg" alt="Image 4">
+      <span class="card-label">Coastal Horizon</span>
+    </div>
+
+    <!-- 5th card starts expanded -->
+    <div class="card active">
+      <img src="img5.jpg" alt="Mountain-clouds">
+      <span class="card-label">Mountain-clouds</span>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
+
